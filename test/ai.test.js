@@ -21,18 +21,17 @@ test('un lutin IA fait un tour complet sans toucher les barrières', () => {
   assert.equal(bumps, 0);
 });
 
-test('un lutin presque arrêté pendant 1,5 s est déclaré coincé', () => {
+test('un lutin qui n\'avance presque plus pendant 2 s est déclaré coincé', () => {
   const w = createStuckWatch();
-  for (let i = 0; i < 80; i++) assert.equal(isStuck(w, { speed: 1 }, 1 / 60), false);
-  let stuck = false;
-  for (let i = 0; i < 20; i++) stuck = isStuck(w, { speed: 1 }, 1 / 60) || stuck;
+  let total = 100, stuck = false;
+  for (let i = 0; i < 110; i++) { total += 0.02; assert.equal(isStuck(w, total, 1 / 60), false); }
+  for (let i = 0; i < 20; i++) { total += 0.02; stuck = isStuck(w, total, 1 / 60) || stuck; }
   assert.equal(stuck, true);
-  assert.equal(isStuck(w, { speed: 1 }, 1 / 60), false); // compteur remis à zéro
+  assert.equal(isStuck(w, total, 1 / 60), false); // compteur remis à zéro
 });
 
-test('rouler vite remet le compteur à zéro', () => {
+test('un lutin qui avance normalement n\'est jamais coincé', () => {
   const w = createStuckWatch();
-  for (let i = 0; i < 80; i++) isStuck(w, { speed: 1 }, 1 / 60);
-  isStuck(w, { speed: 20 }, 1 / 60);
-  for (let i = 0; i < 80; i++) assert.equal(isStuck(w, { speed: 1 }, 1 / 60), false);
+  let total = 0;
+  for (let i = 0; i < 600; i++) { total += 28 / 60; assert.equal(isStuck(w, total, 1 / 60), false); }
 });

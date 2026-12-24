@@ -9,12 +9,15 @@ export function aiSteer(k, track, lane = 0, look = 14) {
 }
 
 export function createStuckWatch() {
-  return { slowT: 0 };
+  return { t: 0, from: null };
 }
 
-// Coincé = presque arrêté pendant 1,5 s.
-export function isStuck(w, k, dt) {
-  w.slowT = k.speed < 3 ? w.slowT + dt : 0;
-  if (w.slowT >= 1.5) { w.slowT = 0; return true; }
-  return false;
+// Coincé = moins de 5 unités d'avancée sur la piste en 2 s (contre un mur, à l'envers…).
+export function isStuck(w, total, dt) {
+  if (w.from === null) w.from = total;
+  w.t += dt;
+  if (w.t < 2) return false;
+  const stuck = total - w.from < 5;
+  w.t = 0; w.from = total;
+  return stuck;
 }

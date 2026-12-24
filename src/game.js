@@ -268,10 +268,13 @@ function startRace() {
   player = racers[3];
   camHeading = player.kart.heading;
   snapCamera();
-  raceTime = 0; countT = 3.99; lastCount = 4;
+  raceTime = 0; countT = 3; lastCount = 3;
   state = 'countdown';
+  $('countdown').textContent = 3;
   $('countdown').hidden = false;
+  sfx.count();
   showOnly('hud', 'controls');
+  if (portrait.matches) pause();
 }
 
 function useItem(r) {
@@ -303,11 +306,12 @@ function step(dt) {
     if (c !== lastCount) {
       lastCount = c;
       if (c > 0) { $('countdown').textContent = c; sfx.count(); }
-      else { $('countdown').textContent = 'Partez !'; sfx.go(); state = 'race'; setTimeout(() => ($('countdown').hidden = true), 800); }
+      else { $('countdown').textContent = 'Partez !'; sfx.go(); state = 'race'; }
     }
     return;
   }
   raceTime += dt;
+  if (raceTime > 0.8 && !$('countdown').hidden) $('countdown').hidden = true;
   const steerInput = input.steer(), wantItem = input.takeItem();
 
   for (const r of racers) {
@@ -324,7 +328,7 @@ function step(dt) {
     const { bumped } = updateKart(k, steer, dt, track);
     if (me && bumped && !r.wasBumped) sfx.bump();
     r.wasBumped = bumped;
-    if (r.ai && isStuck(r.ai.watch, k, dt)) respawnOnTrack(k, track);
+    if (r.ai && isStuck(r.ai.watch, r.racer.total, dt)) respawnOnTrack(k, track);
     if (hitTrampoline(k, tramps) && me) sfx.jump();
     const tube = tubeEntered(k, tubes);
     if (tube) doTeleport(r, tube);
@@ -441,16 +445,26 @@ ELVES.forEach((e, i) => {
 });
 $('play').onclick = () => { initAudio(); startRace(); };
 $('again').onclick = () => { racers.forEach((r) => scene.remove(r.mesh)); racers = []; player = null; showOnly('menu'); };
-$('resume').onclick = () => { paused = false; initAudio(); showOnly('hud', 'controls'); };
+$('resume').onclick = () => {
+  paused = false;
+  initAudio();
+  showOnly('hud', 'controls');
+  if (state === 'countdown') $('countdown').hidden = false;
+};
 
-// Pause automatique si l'enfant change d'appli ou met la tablette en veille
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden && (state === 'countdown' || state === 'race')) {
-    paused = true;
-    setEngine(0, false);
-    showOnly('pause');
-  }
-});
+// Pause automatique : changement d'appli, veille, ou tablette tournée en portrait
+const portrait = matchMedia('(orientation: portrait) and (pointer: coarse)');
+function pause() {
+  if (paused || (state !== 'countdown' && state !== 'race')) return;
+  paused = true;
+  setEngine(0, false);
+  $('countdown').hidden = true;
+  showOnly('pause');
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+portrait.addEventListener('change', () => { if (portrait.matches) pause(); });
+// Appui long sur Android : pas de menu contextuel sur les boutons
+$('controls').addEventListener('contextmenu', (e) => e.preventDefault());
 
 // Boucle : dt plafonné pour éviter un bond après une pause
 let last = performance.now(), fpsFrames = 0, fpsTime = 0;
