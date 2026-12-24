@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#b71c1c">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <title>Course des Lutins</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" hidden>
+    <div class="pill" id="lap">Tour 1/3</div>
+    <div class="pill" id="stars">⭐ 0</div>
+    <div class="pill" id="pos">4e</div>
+  </div>
+
+  <div id="controls" hidden>
+    <button class="ctl" data-control="left" aria-label="Gauche">◀</button>
+    <button class="ctl item" data-control="item" id="itemBtn" aria-label="Utiliser le bonus">🎁</button>
+    <button class="ctl" data-control="right" aria-label="Droite">▶</button>
+  </div>
+
+  <div id="countdown" hidden></div>
+
+  <section id="menu" class="screen">
+    <h1>🎄 Course des Lutins 🎄</h1>
+    <p>Choisis ton lutin :</p>
+    <div id="elves"></div>
+    <button id="play" class="big">C'est parti !</button>
+    <p class="hint">Mac : ◀ ▶ pour tourner, Espace pour le bonus</p>
+  </section>
+
+  <section id="podium" class="screen" hidden>
+    <h1 id="resultTitle"></h1>
+    <ol id="results"></ol>
+    <button id="again" class="big">Rejouer</button>
+  </section>
+
+  <section id="pause" class="screen" hidden>
+    <h1>Pause</h1>
+    <button id="resume" class="big">Reprendre</button>
+  </section>
+
+  <div id="rotate">🔄 Tourne la tablette pour jouer</div>
+
+  <script type="module" src="src/game.js"></script>
+</body>
+</html>
