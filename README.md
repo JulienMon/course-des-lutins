@@ -11,8 +11,8 @@ Commandes : ◀ ▶ (ou A / D) pour tourner, Espace pour utiliser le bonus. Le k
 ## Installer sur la tablette (sans le Mac ensuite)
 Le jeu doit être servi en **https** une fois, pour que Chrome puisse l'installer et le garder hors ligne.
 
-1. Pousser ce dépôt sur GitHub, puis *Settings → Pages → Deploy from branch → main / (root)*.
-2. Sur la tablette, ouvrir l'adresse `https://<compte>.github.io/<dépôt>/` dans **Chrome**.
+1. Le jeu est en ligne sur GitHub Pages : https://julienmon.github.io/course-des-lutins/ (dépôt public `JulienMon/course-des-lutins` ; Pages refuse les dépôts privés avec un compte gratuit).
+2. Sur la tablette, ouvrir cette adresse dans **Chrome**.
 3. Menu ⋮ → **Installer l'application** (ou « Ajouter à l'écran d'accueil »).
 4. Lancer une fois l'icône « Lutins » avec internet ; ensuite le jeu marche en mode avion.
 
